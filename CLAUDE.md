@@ -29,9 +29,9 @@ Firefox 拡張機能「TST タブカラー」（tst-tab-color）。[Tree Style T
 
 ## コーディング規約（抜粋）
 
-- **名前空間オブジェクト**で機能を集約: `TMS_COMMON` / `TMS_BACKGROUND` / `TMS_OPTIONS` / `TMS_POPUP`
-- **CSS クラス**は `tm-` 接頭辞、**DOM id** は `tm` 接頭辞のキャメルケース（例: `tmTxtPattern`）
-- **ルールクラス**は `tm-rule-{index}` 形式（`TMS_COMMON.Const.CSS_CLASS_PREFIX + n`）
+- **名前空間オブジェクト**で機能を集約: `TMS_TTC_COMMON` / `TMS_TTC_BACKGROUND` / `TMS_TTC_OPTIONS` / `TMS_TTC_POPUP`
+- **CSS クラス**は `tms-ttc-` 接頭辞、**DOM id** は `tmsTtc` 接頭辞のパスカルケース（例: `tmsTtcTxtUrlPattern`）。CSS のカスタムプロパティ（`--tm-*`）、メッセージの種別（`tm-progress` / `tm-get-progress`）、ラジオボタンの `name` は `tm` のまま
+- **ルールクラス**は `tms-ttc-rule-{index}` 形式（`TMS_TTC_COMMON.Const.CSS_CLASS_PREFIX + n`）
 - **凍結ポリシー**: `State` は `Object.seal`、メソッド群は `DeepFreeze`、名前空間自体も `Object.freeze`
 - 詳細は Obsidian 保管庫の `0000_共通ルール/010_フロントエンド/010_コーディング規約（フロントエンド編）.md` を参照
 

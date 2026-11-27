@@ -1,14 +1,20 @@
-/* ==========================================================================
- * tst-tab-color - popup.css
- * ツールバーアイコンから開くポップアップのスタイル定義。
- * テーマ変数は options.css と同様の変数名（--tm-*）を用いるが、
- * ポップアップはシステムテーマ（prefers-color-scheme）に追従する簡易版とする。
- * 進捗バー／スピナーは参考実装 tst-multi-function-exporter の viewer.css を踏襲。
- * ========================================================================== */
+@charset "utf-8";
+/* ==============================================
+ * ツールバーのポップアップの配置と見た目を定義する
+ * ============================================== */
 
-/* ==========================================================================
- * テーマ変数（既定＝ダーク。prefers-color-scheme: light でライトへ切り替え）
- * ========================================================================== */
+/*
+ * テーマ変数は options.css と同様の変数名（--tm-*）を用いるが、
+ * ポップアップはシステムテーマ（prefers-color-scheme）に追従する簡易版とする
+ * 進捗バー／スピナーは参考実装 tst-multi-function-exporter の viewer.css を踏襲
+ */
+
+/* ----------------------------------------------
+ * テーマ変数
+ * ---------------------------------------------- */
+/*
+ * 既定＝ダーク。prefers-color-scheme: light でライトへ切り替え
+ */
 :root {
 	--tm-bg-page: #333;
 	--tm-fg-page: #ddd;
@@ -43,10 +49,12 @@
 	}
 }
 
-/* ==========================================================================
+/* ----------------------------------------------
  * 全体レイアウト
+ * ---------------------------------------------- */
+/*
  * ポップアップは固定幅（Firefox の既定幅に合わせて 320px）で表示する
- * ========================================================================== */
+ */
 body {
 	margin: 0;
 	padding: 0;
@@ -57,33 +65,36 @@ body {
 	font-size: 13px;
 }
 
-.tm-popup-root {
+.tms-ttc-popup-root {
 	padding: 12px 14px;
 }
 
-.tm-popup-header {
+.tms-ttc-popup-header {
 	padding-bottom: 8px;
 	margin-bottom: 10px;
 	border-bottom: 2px solid var(--tm-border-heading);
 }
 
-.tm-popup-header h1 {
+.tms-ttc-popup-header h1 {
 	font-size: 15px;
 	margin: 0;
 }
 
-/* ==========================================================================
- * 進捗バー（参考: tst-multi-function-exporter/src/viewer/viewer.css）
- * JS で表示／非表示を切り替え、進捗中のみ可視化する。
- * ========================================================================== */
-.tm-progress-container {
+/* ----------------------------------------------
+ * 進捗バー
+ * ---------------------------------------------- */
+/*
+ * 参考: tst-multi-function-exporter/src/viewer/viewer.css
+ * JS で表示／非表示を切り替え、進捗中のみ可視化する
+ */
+.tms-ttc-progress-container {
 	/* 表示制御は JS で行う（初期は非表示） */
 	display: none;
 	margin: 8px 0 12px 0;
 	text-align: center;
 }
 
-.tm-progress-text {
+.tms-ttc-progress-text {
 	color: var(--tm-progress-text);
 	margin: 0 0 6px 0;
 	font-size: 12px;
@@ -91,7 +102,7 @@ body {
 	word-break: break-word;
 }
 
-.tm-progress-bar-wrapper {
+.tms-ttc-progress-bar-wrapper {
 	width: 100%;
 	height: 10px;
 	background: var(--tm-progress-track);
@@ -99,18 +110,20 @@ body {
 	overflow: hidden;
 }
 
-.tm-progress-bar {
+.tms-ttc-progress-bar {
 	width: 0%;
 	height: 100%;
 	background: var(--tm-progress-fill);
 	transition: width 0.3s ease;
 }
 
-/* ==========================================================================
+/* ----------------------------------------------
  * アイドル時メッセージ
+ * ---------------------------------------------- */
+/*
  * 進捗表示がない時にユーザに「今は処理中ではない」ことを伝える短文
- * ========================================================================== */
-.tm-popup-idle-msg {
+ */
+.tms-ttc-popup-idle-msg {
 	display: block;
 	/* 初期は表示。進捗中は JS で非表示に */
 	margin: 8px 0 12px 0;
@@ -119,14 +132,14 @@ body {
 	text-align: center;
 }
 
-/* ==========================================================================
+/* ----------------------------------------------
  * ボタン
- * ========================================================================== */
-.tm-popup-actions {
+ * ---------------------------------------------- */
+.tms-ttc-popup-actions {
 	text-align: center;
 }
 
-.tm-btn-primary {
+.tms-ttc-btn-primary {
 	padding: 8px 16px;
 	font-size: 13px;
 	cursor: pointer;
@@ -139,6 +152,6 @@ body {
 	box-sizing: border-box;
 }
 
-.tm-btn-primary:hover {
+.tms-ttc-btn-primary:hover {
 	background: var(--tm-btn-primary-bg-hover);
 }
